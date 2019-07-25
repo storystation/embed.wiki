@@ -16,6 +16,8 @@ Le tout limité dans le temps.
 
 ## Tableau de couleurs
 
+![synthèse couleurs additives](https://www.superprof.fr/ressources/file/2017/03/synthese-additive-couleurs-700x672.png)
+
 | Couleur 1 | Couleur 2 | Couleur 3 | Résultat  |
 |:---------:|:---------:|:---------:|:---------:|
 | Rouge     |    -      |    -      | Rouge     |
