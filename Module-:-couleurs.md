@@ -2,7 +2,7 @@
 
 ## Description
 
-L'API determine une couleur aléatoirement parmis toutes celles disponibles.
+L'API détermine une couleur aléatoirement parmi toutes celles disponibles.
 Elle demande à l'application d'afficher les informations du module, avec la couleur à trouver.
 Une fois que l'utilisateur à validé l'activation, on affiche la couleur mystère, puis l'API envoi le signal de lancement du module, avec la bonne réponse ainsi que le tableau de couleurs.
 Le module attend ensuite le choix du joueur, compare le résultat avec celui que demandait l'API, et renvoi True ou False, en fonction.
