@@ -29,16 +29,55 @@ while True:
     # Vérifie l'état du boutton
     if state_blue == 1:
         GPIO.output(36,GPIO.HIGH) # Allume la led bleu
-        GPIO.output(38,GPIO.LOW) # Eteint la led rouge
-        GPIO.output(40,GPIO.LOW) # Eteint la led vert
+        if state_red == 1:
+            GPIO.output(38,GPIO.HIGH) # Allume la led rouge
+            if state_green == 1:
+                GPIO.output(40,GPIO.HIGH) # Allume la led vert
+            else:
+                GPIO.output(40,GPIO.LOW) # Eteint la led vert
+        elif state_green == 1:
+            GPIO.output(40,GPIO.HIGH) # Allume la led vert
+            if state_red == 1:
+                GPIO.output(38,GPIO.HIGH) # Allume la led rouge
+            else:
+                GPIO.output(38,GPIO.LOW) # Eteint la led rouge
+        else:
+            GPIO.output(38,GPIO.LOW) # Eteint la led rouge
+            GPIO.output(40,GPIO.LOW) # Eteint la led vert
     elif state_red == 1:
-        GPIO.output(36,GPIO.LOW) # Eteint la led bleu
-        GPIO.output(38,GPIO.HIGH) # Allume la led rouge
-        GPIO.output(40,GPIO.LOW) # Eteint la led vert
+        GPIO.output(38,GPIO.HIGH) # Allume la led bleu
+        if state_blue == 1:
+            GPIO.output(36,GPIO.HIGH) # Allume la led rouge
+            if state_green == 1:
+                GPIO.output(40,GPIO.HIGH) # Allume la led vert
+            else:
+                GPIO.output(40,GPIO.LOW) # Eteint la led vert
+        elif state_green == 1:
+            GPIO.output(40,GPIO.HIGH) # Allume la led vert
+            if state_blue == 1:
+                GPIO.output(36,GPIO.HIGH) # Allume la led rouge
+            else:
+                GPIO.output(36,GPIO.LOW) # Eteint la led rouge
+        else:
+            GPIO.output(36,GPIO.LOW) # Eteint la led rouge
+            GPIO.output(40,GPIO.LOW) # Eteint la led vert
     elif state_green == 1:
-        GPIO.output(36,GPIO.LOW) # Eteint la led bleu
-        GPIO.output(38,GPIO.LOW) # Eteint la led rouge
-        GPIO.output(40,GPIO.HIGH) # Allume la led vert
+        GPIO.output(40,GPIO.HIGH) # Allume la led verte
+        if state_blue == 1:
+            GPIO.output(36,GPIO.HIGH) # Allume la led rouge
+            if state_red == 1:
+                GPIO.output(38,GPIO.HIGH) # Allume la led vert
+            else:
+                GPIO.output(38,GPIO.LOW) # Eteint la led vert
+        elif state_red == 1:
+            GPIO.output(38,GPIO.HIGH) # Allume la led vert
+            if state_blue == 1:
+                GPIO.output(36,GPIO.HIGH) # Allume la led rouge
+            else:
+                GPIO.output(36,GPIO.LOW) # Eteint la led rouge
+        else:
+            GPIO.output(36,GPIO.LOW) # Eteint la led rouge
+            GPIO.output(38,GPIO.LOW) # Eteint la led vert
     else:
         GPIO.output(36,GPIO.LOW) # Eteint la led bleu
         GPIO.output(38,GPIO.LOW) # Eteint la led rouge
