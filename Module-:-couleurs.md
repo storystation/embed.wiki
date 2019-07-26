@@ -35,7 +35,7 @@ Le tout limité dans le temps.
 ## Ajouts futur
 - Changer les boutons par des molettes à 4-5 crans afin d'augmenter le nombre de possibités
 
-## Pseudo code
+## Code
 ```python
 # SCRIPT POUR ALLUMER DEUX LED AVEC DEUX BOUTON
 # Imports
