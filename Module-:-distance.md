@@ -22,17 +22,42 @@ Entre 3cm et 20cm
 
 ## Pseudo code
 ```python
+# SCRIPT POUR RADAR DE DISTANCE
+
+import RPi.GPIO as GPIO
 import time
 
-dist = "Distance from captor" :float
-rightMinDist = "Distance from API" :float
-rightMaxDist = rightMinDist + 3.0
-beginning = time.time()
+GPIO.setmode(GPIO.BOARD)
 
-while True:
-    if dist >= rightMinDist and dist <= rightMaxDist:
-        if time.time() > beginning + 3:
-            print(True)
-    else: 
-        beginning = time.time()
+print ("+-----------------------------------------------------------+")
+print ("|   Mesure de distance par le capteur ultrasonore HC-SR04   |")
+print ("+-----------------------------------------------------------+")
+
+GPIO.setup(16,GPIO.OUT) # TRIG
+GPIO.setup(22,GPIO.IN) # ECHO
+
+GPIO.output(16,False)
+
+repet = input("Entrez un nombre de repetitions de mesure : ")
+
+for x in range(int(repet)):
+    
+    time.sleep(1)
+    
+    GPIO.output(16,True)
+    time.sleep(0.0001)
+    GPIO.output(16,False)
+    
+    while GPIO.input(22)==0:
+        debutImpulsion = time.time()
+    
+    while GPIO.input(22)==1:
+        finImpulsion = time.time()
+    
+    distance = round((finImpulsion - debutImpulsion) * 340 * 100 / 2, 1)
+    if distance < 50:
+        print("Vous êtes proche")
+    print ("La distance est de : ",distance," cm")
+
+GPIO.cleanup()
 ```
