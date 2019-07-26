@@ -37,30 +37,84 @@ Le tout limité dans le temps.
 
 ## Pseudo code
 ```python
-# TODO Implement Timer
+# SCRIPT POUR ALLUMER DEUX LED AVEC DEUX BOUTON
+# Imports
+import time
+import RPi.GPIO as GPIO
 
-rightAnswer = input("Right answer from API ? ")
-color1 = input("Color1 ? ")
-color2 = input("Color2 ? ")
-color3 = input("Color3 ? ")
+GPIO.setwarnings(False)
+GPIO.setmode(GPIO.BOARD)
+# Definition des boutons
+GPIO.setup(11,GPIO.IN, pull_up_down=GPIO.PUD_DOWN) # Boutton bleu
+GPIO.setup(13,GPIO.IN, pull_up_down=GPIO.PUD_DOWN) # Boutton rouge
+GPIO.setup(15,GPIO.IN, pull_up_down=GPIO.PUD_DOWN) # Boutton vert
+#Definition des LED
+GPIO.setup(36,GPIO.OUT) # LED bleu
+GPIO.setup(38,GPIO.OUT) # LED rouge
+GPIO.setup(40,GPIO.OUT) # LED vert
 
-playerAnswer = [color1, color2, color3]
-playerAnswer = [i for i in playerAnswer if i!='']
-
-
-if len(playerAnswer) == 3 and rightAnswer == "white":
-    print(True)
-elif len(playerAnswer) == 0 and rightAnswer == "black":
-    print(True)
-elif len(playerAnswer) == 2 :
-    if "red" in playerAnswer and "blue" in playerAnswer and rightAnswer == "magenta":
-        print(True)
-    elif "green" in playerAnswer and "blue" in playerAnswer and rightAnswer == "cyan":
-        print(True)
-    elif "red" in playerAnswer and "green" in playerAnswer and rightAnswer == "yellow":
-        print(True)
+# Boucle infinie
+while True:
+    # Récupère la valeur de l'état du boutton
+    state_blue = GPIO.input(11)
+    state_red = GPIO.input(13)
+    state_green = GPIO.input(15)
+    # Vérifie l'état du boutton
+    if state_blue == 1:
+        GPIO.output(36,GPIO.HIGH) # Allume la led bleu
+        if state_red == 1:
+            GPIO.output(38,GPIO.HIGH) # Allume la led rouge
+            if state_green == 1:
+                GPIO.output(40,GPIO.HIGH) # Allume la led vert
+            else:
+                GPIO.output(40,GPIO.LOW) # Eteint la led vert
+        elif state_green == 1:
+            GPIO.output(40,GPIO.HIGH) # Allume la led vert
+            if state_red == 1:
+                GPIO.output(38,GPIO.HIGH) # Allume la led rouge
+            else:
+                GPIO.output(38,GPIO.LOW) # Eteint la led rouge
+        else:
+            GPIO.output(38,GPIO.LOW) # Eteint la led rouge
+            GPIO.output(40,GPIO.LOW) # Eteint la led vert
+    elif state_red == 1:
+        GPIO.output(38,GPIO.HIGH) # Allume la led bleu
+        if state_blue == 1:
+            GPIO.output(36,GPIO.HIGH) # Allume la led rouge
+            if state_green == 1:
+                GPIO.output(40,GPIO.HIGH) # Allume la led vert
+            else:
+                GPIO.output(40,GPIO.LOW) # Eteint la led vert
+        elif state_green == 1:
+            GPIO.output(40,GPIO.HIGH) # Allume la led vert
+            if state_blue == 1:
+                GPIO.output(36,GPIO.HIGH) # Allume la led rouge
+            else:
+                GPIO.output(36,GPIO.LOW) # Eteint la led rouge
+        else:
+            GPIO.output(36,GPIO.LOW) # Eteint la led rouge
+            GPIO.output(40,GPIO.LOW) # Eteint la led vert
+    elif state_green == 1:
+        GPIO.output(40,GPIO.HIGH) # Allume la led verte
+        if state_blue == 1:
+            GPIO.output(36,GPIO.HIGH) # Allume la led rouge
+            if state_red == 1:
+                GPIO.output(38,GPIO.HIGH) # Allume la led vert
+            else:
+                GPIO.output(38,GPIO.LOW) # Eteint la led vert
+        elif state_red == 1:
+            GPIO.output(38,GPIO.HIGH) # Allume la led vert
+            if state_blue == 1:
+                GPIO.output(36,GPIO.HIGH) # Allume la led rouge
+            else:
+                GPIO.output(36,GPIO.LOW) # Eteint la led rouge
+        else:
+            GPIO.output(36,GPIO.LOW) # Eteint la led rouge
+            GPIO.output(38,GPIO.LOW) # Eteint la led vert
     else:
-        print(False)
-else:
-    print(False)
+        GPIO.output(36,GPIO.LOW) # Eteint la led bleu
+        GPIO.output(38,GPIO.LOW) # Eteint la led rouge
+        GPIO.output(40,GPIO.LOW) # Eteint la led vert
+    # Temps de repos pour eviter la surchauffe du processeur
+    time.sleep(0.1)
 ```
