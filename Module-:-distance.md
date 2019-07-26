@@ -20,7 +20,7 @@ Entre 3cm et 20cm
 ## Ajouts futur
 - À définir
 
-## Pseudo code
+## Code
 ```python
 # SCRIPT POUR RADAR DE DISTANCE
 
