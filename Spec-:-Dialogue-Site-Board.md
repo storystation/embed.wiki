@@ -1,20 +1,20 @@
 # Spec : Dialogue Site <-> Board
 ## Site -> Board
 ### Généralités
-Lorsque le site arrive sur un module demandant l’interaction avec la board, il lui envoi la demande sous forme de JSON.
+Lorsque le site arrive sur un module demandant l’intéraction avec la board, il lui envoi la demande sous forme de JSON.
 
 ```
 {
-    "module_position": int,
-    "": 
+    "module_id": string,
+    "module_position": int
 }
 ```
 
 ### Exemple
 ```
 {
-    "module_position": 3,
-    "": 
+    "module_id": "29894sdj83ddfg986ddd3f3l",
+    "module_position": 3
 }
 ```
 
@@ -24,6 +24,7 @@ Une fois l'activité terminer, la board renvoi au site un json, lui indiquant la
 
 ```
 {
+    "module_id": string,
     "result": string
 }
 ```
@@ -31,14 +32,25 @@ Une fois l'activité terminer, la board renvoi au site un json, lui indiquant la
 ### Exemple
 ```
 {
-    "result": "success" | "fail"
+    "module_id": "29894sdj83ddfg986ddd3f3l",
+    "result": "OK" | "KO"
 }
 ```
 
 ## Timeout
-Si le temps maximum est atteint, le site n'attend plus de réponse de la board et lui envoi ce json pour lui notifier d'arrêter tous scripts en cours.
+### Généralités
+Si le temps maximum est atteint, le site n'attend plus de réponse de la board et lui envoi ce json pour lui notifier d'arrêter le script du module en cours.
 ```
 {
-    "timeout": True
+    "module_id": string,
+    "result": timeout
+}
+```
+
+### Exemple
+```
+{
+    "module_id": "29894sdj83ddfg986ddd3f3l",
+    "result": timeout
 }
 ```
